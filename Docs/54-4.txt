@@ -160,3 +160,8 @@ ls -la
 
 docker build -t my-app .
 
+==========================
+56-2
+docker run -it --rm alpine sh
+ping google.com -c 
+ping google.com -c 5
