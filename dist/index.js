@@ -72,6 +72,32 @@ app.get("/host-db", async (req, res) => {
         }
     }
 });
+/* ------------------------------------------------------------
+   DEMO 3: Container -> Container (MongoDB)
+   Env:
+   MONGO_CONTAINER_URI=mongodb://root:secret@mongo-container:27017/demo?authSource=admin
+------------------------------------------------------------ */
+app.get("/container-db", async (_req, res) => {
+    try {
+        const uri = process.env.MONGO_CONTAINER_URI;
+        if (!uri) {
+            res.status(400).json({ error: "MONGO_CONTAINER_URI not set" });
+            return;
+        }
+        const conn = await connectToDatabase(uri);
+        const Item = conn.model("Item", itemSchema);
+        await Item.create({ name: "Hello from container DB" });
+        const items = await Item.find();
+        await conn.close();
+        res.json({
+            demo: "Container -> Container (MongoDB) ✅",
+            items,
+        });
+    }
+    catch (error) {
+        res.status(500).json({ error: "Container DB connection failed" });
+    }
+});
 app.listen(3000, () => {
     console.log("🚀 Server running at http://localhost:3000");
 });

@@ -208,3 +208,50 @@ docker run -d : কন্টেইনারটিকে ব্যাকগ্র
 demo-app (শেষে ইমেজের নাম) : কোন ডকার ইমেজ থেকে কন্টেইনারটি চলবে।
 
  Post man Get>>  http://localhost:3000/host-db
+
+ ==============================
+ 56-8
+ mongodb image docker hub >>>> https://hub.docker.com/_/mongo
+
+ docker run --name mongodb --rm mongo
+
+image create
+ docker build -t docker-demo .
+
+ docker run -d --name demo-app -p 3000:3000 -e MONGO_CONTAINER_URI="mongodb://localhost:27017" docket-demo
+
+docker logs demo-app
+
+nb:
+# ১. পুরোনো বন্ধ হওয়া demo-app কন্টেইনারটি রিমুভ করুন
+docker rm -f demo-app
+
+# ২. একটি কাস্টম নেটওয়ার্ক তৈরি করুন
+docker network create my-net
+
+# ৩. চলমান mongodb কন্টেইনারকে ওই নেটওয়ার্কে যুক্ত করুন
+docker network connect my-net mongodb
+
+# ৪. একই নেটওয়ার্কে demo-app রান করুন
+docker run -d --name demo-app --network my-net -p 3000:3000 -e MONGO_CONTAINER_URI="mongodb://mongodb:27017/demo" demo-app
+
+---
+docker network create demo-net
+docker network ls
+
+
+docker run -d --name mongo-container --network demo-net -e MONGO_INITDB_ROOT_USERNAME=root -e MONGO_INITDB_ROOT_PASSWORD=secret mongo:7
+
+docker logs mongo-container
+
+docker ps
+
+docker container inspect c11  (container id c115391f2f78 )
+
+docker run -d --name demo-app2 --network demo-net -p 3000:3000 -e MONGO_CONTAINER_URI="mongodb://root:secret@mongo-container:27017" docker-demo
+
+$ docker run -d --name demo-app2 --network demo-net -p 3000:3000 -e MONGO_CONTAINER_URI="mongodb://root:secret@mongo-container:27017" docker-demo
+93e8e6ff1499556fe75c9da3e1a335597962f9e79d390c72351e683ece8ad9c8
+
+Computer Solution@DESKTOP-21VQR3R MINGW64 /c/Projects/1. nl/Docker1 (main)
+$ docker logs 93e
