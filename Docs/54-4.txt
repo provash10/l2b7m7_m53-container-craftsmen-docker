@@ -179,3 +179,32 @@ docker build -t demo-app
 docker run --rm -p 3000:3000 demo-app
 
 post man >>>> GET >>> http://localhost:3000/internet/60
+
+===================
+56-7
+net start | findstr Mongo
+docker run -d --name local-mongo -p 27017:27017 mongo:4.4
+
+docker run -d --name demo-app -p 3000:3000 -e
+docker run -d --name demo-app -p 3000:3000 -e MONGO_ATLAS_URI="mongodb://host.docker.internal:27017/demo" demo-app
+
+MONGO_ATLAS_URI="mongodb://host.docker.internal:27017/demo" demo-app
+
+  
+
+  
+docker run -d : কন্টেইনারটিকে ব্যাকগ্রাউন্ডে (detached mode) চালাবে।
+
+  
+--name demo-app : কন্টেইনারের নাম রাখবে demo-app।
+
+  
+-p 3000:3000 : আপনার কম্পিউটারের পোর্ট 3000-কে কন্টেইনারের পোর্ট 3000-এর সাথে যুক্ত করবে।
+
+  
+-e MONGO_ATLAS_URI="..." : কন্টেইনারের ভেতরের অ্যাপকে এনভায়রনমেন্ট ভেরিয়েবলের মাধ্যমে ডাটাবেসের ঠিকানা দিচ্ছে।
+
+  
+demo-app (শেষে ইমেজের নাম) : কোন ডকার ইমেজ থেকে কন্টেইনারটি চলবে।
+
+ Post man Get>>  http://localhost:3000/host-db
