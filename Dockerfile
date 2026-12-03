@@ -2,18 +2,14 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-ARG APP_ENV=development
-# ENV NODE_ENV=production
-ENV NODE_ENV=${APP_ENV}
+COPY package*.json tsconfig.json ./
 
-COPY package*.json ./
+RUN npm install
 
-# RUN npm install --only=production
-RUN npm ci --only=production
+COPY src ./src
 
-COPY . .
+RUN npm run build
 
-EXPOSE 5000
+EXPOSE 3000
 
-CMD ["node", "index.js"]
-
+CMD ["npm", "start"]

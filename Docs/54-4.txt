@@ -165,3 +165,17 @@ docker build -t my-app .
 docker run -it --rm alpine sh
 ping google.com -c 
 ping google.com -c 5
+
+========================
+56-3: Container To Local Host Machine Communication
+
+=================================
+56-4
+
+56-5: How Docker Networking Simulates Real-World Network Internally
+===================================
+56-6
+docker build -t demo-app
+docker run --rm -p 3000:3000 demo-app
+
+post man >>>> GET >>> http://localhost:3000/internet/60
